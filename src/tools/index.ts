@@ -16,6 +16,7 @@ import { register as registerGetEnvelope } from "./get-envelope.js";
 import { register as registerVoidEnvelope } from "./void-envelope.js";
 import { register as registerDeleteEnvelope } from "./delete-envelope.js";
 import { register as registerCreateEmbedLink } from "./create-embed-link.js";
+import { register as registerChangeEnvelopeRecipient } from "./change-envelope-recipient.js";
 import { register as registerCreateRecipient } from "./create-recipient.js";
 import { register as registerListRecipients } from "./list-recipients.js";
 import { register as registerGetRecipient } from "./get-recipient.js";
@@ -45,6 +46,7 @@ export function registerTools(server: McpServer): void {
   registerVoidEnvelope(server);
   registerDeleteEnvelope(server);
   registerCreateEmbedLink(server);
+  registerChangeEnvelopeRecipient(server);
   registerCreateRecipient(server);
   registerListRecipients(server);
   registerGetRecipient(server);

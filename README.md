@@ -115,6 +115,7 @@ Sign up at [pdfgate.com](https://pdfgate.com) to get your API key.
 | `void_envelope` | Void an envelope so it can no longer be signed |
 | `delete_envelope` | Delete an envelope and remove its signed documents |
 | `create_embed_link` | Create a short-lived signing link for an embedded recipient |
+| `change_envelope_recipient` | Replace a recipient who has not signed with another recipient |
 
 ### Recipients
 
@@ -152,6 +153,7 @@ Supported events:
 | `envelope.expired` | The envelope expired before all documents were signed |
 | `envelope.document.completed` | A single document inside the envelope has been fully signed |
 | `envelope.recipient.signed` | A recipient has signed a document in the envelope |
+| `envelope.recipient.changed` | A recipient who had not signed was replaced with another recipient on a document |
 | `envelope.voided` | The envelope was voided by the sender |
 | `envelope.deleted` | The envelope was deleted |
 | `recipient.signature.enrolled` | A recipient completed the enrolment and stored a reusable signature for automatic signing |

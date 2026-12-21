@@ -19,6 +19,7 @@ export function register(server: McpServer): void {
             "envelope.deleted",
             "envelope.recipient.signed",
             "envelope.recipient.activated",
+            "envelope.recipient.changed",
             "envelope.document.completed",
             "recipient.signature.enrolled",
             "recipient.signature.revoked",
