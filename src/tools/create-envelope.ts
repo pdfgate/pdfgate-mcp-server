@@ -38,6 +38,25 @@ const recipientSchema = z.object({
     .describe(
       "Whether to email this recipient the signed document when the document completes. Defaults to true for recipients who sign through the emailed signing link and false for embedded and automatic signing recipients"
     ),
+  requestSubject: z
+    .string()
+    .max(200)
+    .optional()
+    .describe(
+      "Subject of the signature request email for this recipient only. It overrides the envelope's requestSubject and the default subject"
+    ),
+  requestNote: z
+    .string()
+    .max(2000)
+    .optional()
+    .describe(
+      "Message of the signature request email for this recipient only. It overrides the envelope's requestNote and the default text"
+    ),
+});
+
+const viewerSchema = z.object({
+  email: z.string().email().describe("Email address of the viewer. It cannot be the email of a recipient of the envelope"),
+  name: z.string().describe("Name of the viewer"),
 });
 
 const documentSchema = z.object({
@@ -51,7 +70,7 @@ const documentSchema = z.object({
 export function register(server: McpServer): void {
   server.tool(
     "create_envelope",
-    "Create a signing envelope from one or more existing PDFGate documents. Each recipient is given either as email and name or as the recipientId of a stored recipient. A recipient signs through the hosted flow (emailed link), embedded signing (embedded: sign inside your application via create_embed_link, no emails) or automatic signing (autoSign: the stored signature of a recipient enrolled with request_recipient_signature is applied on their behalf, no signing session). Use signingOrder to make recipients sign in sequence. Returns an envelope in 'created' status; call send_envelope to dispatch signing emails.",
+    "Create a signing envelope from one or more existing PDFGate documents. Each recipient is given either as email and name or as the recipientId of a stored recipient. A recipient signs through the hosted flow (emailed link), embedded signing (embedded: sign inside your application via create_embed_link, no emails) or automatic signing (autoSign: the stored signature of a recipient enrolled with request_recipient_signature is applied on their behalf, no signing session). Use signingOrder to make recipients sign in sequence. Optionally set brandingId to show your own logo and colour (see create_branding), requestSubject and requestNote for the subject and message of the signature request email, and viewers who receive the signed documents without signing. Returns an envelope in 'created' status; call send_envelope to dispatch signing emails.",
     {
       documents: z.array(documentSchema).min(1).describe("Documents to include in the envelope"),
       requesterName: z.string().describe("Name of the user or system creating the envelope"),
@@ -66,14 +85,59 @@ export function register(server: McpServer): void {
           "Days until the envelope and its signing links expire, counted from creation. " +
             "Defaults to the account's envelope expiration setting."
         ),
+      brandingId: z
+        .string()
+        .nullable()
+        .optional()
+        .describe(
+          "ID of the branding shown in the signing emails, on the signing page and in the audit log. " +
+            "When omitted, the default branding of the account is used. Pass null to use no branding."
+        ),
+      requestSubject: z
+        .string()
+        .max(200)
+        .optional()
+        .describe(
+          "Subject of the signature request email, on one line. The placeholders {{documentName}}, " +
+            "{{recipientName}} and {{requesterName}} are replaced when the email is sent; any other placeholder is refused."
+        ),
+      requestNote: z
+        .string()
+        .max(2000)
+        .optional()
+        .describe(
+          "Message of the signature request email, as plain text. Line breaks are kept and the same " +
+            "placeholders as in requestSubject can be used. It replaces the default text of the email."
+        ),
+      viewers: z
+        .array(viewerSchema)
+        .max(10)
+        .optional()
+        .describe(
+          "People who do not sign. Each viewer gets an email when a document of the envelope is completed, " +
+            "with a link to the signed documents and their audit logs. Viewers cannot be changed after the envelope is created."
+        ),
     },
-    async ({ documents, requesterName, metadata, expiresInDays }) => {
+    async ({
+      documents,
+      requesterName,
+      metadata,
+      expiresInDays,
+      brandingId,
+      requestSubject,
+      requestNote,
+      viewers,
+    }) => {
       try {
         const result = await getClient().createEnvelope({
           documents,
           requesterName,
           metadata,
           expiresInDays,
+          brandingId,
+          requestSubject,
+          requestNote,
+          viewers,
         });
         return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
       } catch (err: unknown) {
