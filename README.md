@@ -109,13 +109,23 @@ Sign up at [pdfgate.com](https://pdfgate.com) to get your API key.
 
 | Tool | Description |
 |---|---|
-| `create_envelope` | Create a signing envelope from one or more documents |
+| `create_envelope` | Create a signing envelope from one or more documents, with an optional branding, email subject and message, and viewers |
 | `send_envelope` | Send a created envelope to recipients |
 | `get_envelope` | Get the current status of an envelope |
 | `void_envelope` | Void an envelope so it can no longer be signed |
 | `delete_envelope` | Delete an envelope and remove its signed documents |
 | `create_embed_link` | Create a short-lived signing link for an embedded recipient |
 | `change_envelope_recipient` | Replace a recipient who has not signed with another recipient |
+
+### Branding
+
+| Tool | Description |
+|---|---|
+| `create_branding` | Create a branding from a logo and an optional colour, shown in the signing emails, on the signing page and in the audit log |
+| `list_brandings` | List the brandings of your account |
+| `get_branding` | Retrieve a branding by ID |
+| `update_branding` | Update a branding's name, logo, colour, default mark or metadata |
+| `delete_branding` | Delete a branding |
 
 ### Recipients
 
