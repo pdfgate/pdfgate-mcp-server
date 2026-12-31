@@ -2,7 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { getClient } from "../client.js";
 
-const recipientSchema = z.object({
+export const recipientSchema = z.object({
   recipientId: z
     .string()
     .optional()
@@ -54,7 +54,7 @@ const recipientSchema = z.object({
     ),
 });
 
-const viewerSchema = z.object({
+export const viewerSchema = z.object({
   email: z.string().email().describe("Email address of the viewer. It cannot be the email of a recipient of the envelope"),
   name: z.string().describe("Name of the viewer"),
 });
