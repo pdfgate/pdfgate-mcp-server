@@ -117,6 +117,17 @@ Sign up at [pdfgate.com](https://pdfgate.com) to get your API key.
 | `create_embed_link` | Create a short-lived signing link for an embedded recipient |
 | `change_envelope_recipient` | Replace a recipient who has not signed with another recipient |
 
+### Signing templates
+
+| Tool | Description |
+|---|---|
+| `create_signing_template` | Create a signing template from stored documents with fillable fields |
+| `list_signing_templates` | List the signing templates of your account |
+| `get_signing_template` | Retrieve a signing template with its documents, roles and fields |
+| `update_signing_template` | Update a signing template's name, metadata or documents |
+| `delete_signing_template` | Delete a signing template |
+| `create_signing_template_envelope` | Create a signing envelope from a signing template |
+
 ### Branding
 
 | Tool | Description |
